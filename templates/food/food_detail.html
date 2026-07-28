@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{%load static%}
+{% block content %}
+
+<section class="food-detail-container">
+
+    <a href="javascript:history.back()" class="back-link">
+        ← Back to menu
+    </a>
+
+    <div class="food-detail">
+
+        <div class="food-detail-image">
+            {% if food.image %}
+            <img src="{{ food.image.url }}" alt="{{ food.name }}">
+            {% else %}
+            <img src="{% static 'images/default-food.jpg' %}" alt="{{ food.name }}">
+            {% endif %}
+
+            {% if food.rate >= 4 %}
+            <span class="detail-badge">Popular</span>
+            {% endif %}
+        </div>
+
+        <div class="food-detail-content">
+
+            <p class="detail-category">Freshly prepared</p>
+
+            <h1>{{ food.name }}</h1>
+
+            <div class="detail-rating">
+                <span class="stars">
+                    {% for number in "12345" %}
+                    {% if forloop.counter <= food.rate %} ★ {% else %} ☆ {% endif %} {% endfor %} </span>
+
+                        <span>{{ food.get_rate_display }}</span>
+            </div>
+
+            <p class="detail-description">
+                {{ food.description }}
+            </p>
+
+            <div class="detail-information">
+                <div class="information-item">
+                    <span class="information-icon">🕒</span>
+
+                    <div>
+                        <strong>Delivery time</strong>
+                        <p>20–30 minutes</p>
+                    </div>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-icon">🍽️</span>
+
+                    <div>
+                        <strong>Food quality</strong>
+                        <p>Fresh ingredients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-order">
+                <div class="detail-price">
+                    <span>Price</span>
+                    <strong>${{ food.price }}</strong>
+                </div>
+
+                <form method="post" action="#">
+                    {% csrf_token %}
+
+                    <div class="quantity-control">
+                        <label for="quantity">Quantity</label>
+
+                        <input id="quantity" name="quantity" type="number" value="1" min="1" max="10">
+                    </div>
+
+                    <button type="submit" class="add-to-cart-button">
+                        Add to cart
+                    </button>
+                </form>
+            </div>
+
+            <p class="food-created-date">
+                Added on {{ food.created_at|date:"F d, Y" }}
+            </p>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

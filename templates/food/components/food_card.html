@@ -1,0 +1,33 @@
+<article class="food-card">
+    <a href="{%url 'food_detail' food.id %}">
+        <div class="food-image">
+            <img src="{{food.image.url}}" alt="{{food.name}}">
+            <button class="favorite-button" aria-label="Add pizza to favorites">
+                ♡
+            </button>
+            {% if food.rate >= 4 %}
+            <span class="food-badge">
+                Popular
+            </span>
+            {% endif %}
+        </div>
+        <div class="food-content">
+            <div class="food-title-row">
+                <h3>{{food.name}}</h3>
+                <span class="rating">★ {{food.rate}}</span>
+            </div>
+            <p class="food-description">
+                {{food.description}}
+            </p>
+            <div class="food-footer">
+                <div>
+                    <span class="price">${{food.price}}</span>
+                    <span class="delivery-time">{{food.created_at|timesince}}</span>
+                </div>
+                <button class="add-button" aria-label="Add pizza to cart">
+                    +
+                </button>
+            </div>
+        </div>
+    </a>
+</article>

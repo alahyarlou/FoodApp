@@ -1,0 +1,81 @@
+{% load static%}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie | {%block title%} Delicious Food {%endblock title%}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            Food<span>ie</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{%url 'index'%}"
+                class="{%if request.resolver_match.url_name == 'index'%} active {%endif%}">Home</a>
+            <a href="{% url 'food_menu' %}"
+                class="{%if request.resolver_match.url_name == 'food_menu'%} active {%endif%}">Menu</a>
+            <a href="{% url 'category' %}"
+                class="{%if request.resolver_match.url_name == 'category'%} active {%endif%}">Categories</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="cart-button" aria-label="Shopping cart">
+                🛒
+                <span class="cart-count">2</span>
+            </button>
+
+            {% if user.is_authenticated %}
+            <span>
+                Hello {{ user.username }}
+            </span>
+            <a href="{% url 'logout' %}">
+                Logout
+            </a>
+            {% else %}
+            <a href="{% url 'login' %}" class="login-button">
+                Login
+            </a>
+            {% endif %}
+        </div>
+    </header>
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        <span>{{ message }}</span>
+        <button type="button" class="alert-close" onclick="this.parentElement.style.display='none'">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+
+        </button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#" class="logo footer-logo">
+            Food<span>ie</span>
+        </a>
+
+        <p>Delicious food delivered to your door.</p>
+
+        <p>&copy; 2026 Foodie. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

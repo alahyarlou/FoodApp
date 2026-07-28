@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Food Categories
+{% endblock title %}
+
+{% block content %}
+
+<section class="categories-hero">
+    <div class="categories-hero-content">
+        <p class="section-label">Food categories</p>
+
+        <h1>What would you like to eat?</h1>
+
+        <p>
+            Select a category and discover delicious meals prepared
+            with fresh ingredients.
+        </p>
+    </div>
+</section>
+
+
+<section class="categories-container">
+
+    <div class="categories-heading">
+        <div>
+            <p class="section-label">Explore menu</p>
+            <h2>Browse by category</h2>
+        </div>
+
+        <span>
+            {{ categories|length }} categories
+        </span>
+    </div>
+
+
+    <div class="categories-grid">
+
+        {% for category in categories %}
+
+        <article class="large-category-card">
+
+            <a href="{% url 'category_detail' category.slug %}" class="large-category-image">
+                {% if category.image %}
+                <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                {% endif %}
+
+                <div class="category-overlay"></div>
+
+                <span class="category-food-count">
+                    {{ category.food_count }}
+                    item{{ category.food_count|pluralize }}
+                </span>
+            </a>
+
+
+            <div class="large-category-content">
+
+                <h2>
+                    <a href="{% url 'category_detail' category.slug %}">
+                        {{ category.name }}
+                    </a>
+                </h2>
+
+                <p>
+                    {% if category.description %}
+                    {{ category.description|truncatewords:18 }}
+                    {% else %}
+                    Explore delicious food from this category.
+                    {% endif %}
+                </p>
+
+                <a href="{% url 'category_detail' category.slug %}" class="explore-category-button">
+                    Explore category
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-categories">
+            <span>🍽️</span>
+
+            <h2>No categories found</h2>
+
+            <p>
+                Add your first food category from Django Admin.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock content %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{{ category.name }}
+{% endblock title %}
+
+{% block content %}
+
+<section class="menu-container">
+
+    <div class="menu-heading">
+        <div>
+            <a href="{% url 'index' %}" class="back-link">
+                ← All categories
+            </a>
+
+            <p class="section-label">Category</p>
+
+            <h1>{{ category.name }}</h1>
+
+            {% if category.description %}
+            <p>{{ category.description }}</p>
+            {% endif %}
+        </div>
+
+        <span class="food-count">
+            {{ foods|length }}
+            item{{ foods|length|pluralize }}
+        </span>
+    </div>
+
+
+    <div class="food-grid">
+
+        {% for food in foods %}
+
+        <article class="food-card">
+
+            <div class="food-image">
+
+                <a href="{% url 'food_detail' food.pk %}">
+                    {% if food.image %}
+                    <img src="{{ food.image.url }}" alt="{{ food.name }}">
+                    {% else %}
+                    <img src="{% static 'images/default-food.jpg' %}" alt="{{ food.name }}">
+                    {% endif %}
+                </a>
+
+                {% if food.rate >= 4 %}
+                <span class="food-badge">Popular</span>
+                {% endif %}
+
+            </div>
+
+            <div class="food-content">
+
+                <div class="food-title-row">
+                    <h3>
+                        <a href="{% url 'food_detail' food.pk %}">
+                            {{ food.name }}
+                        </a>
+                    </h3>
+
+                    <span class="rating">
+                        ★ {{ food.rate }}
+                    </span>
+                </div>
+
+                <p class="food-description">
+                    {{ food.description|truncatewords:15 }}
+                </p>
+
+                <div class="food-footer">
+                    <span class="price">
+                        ${{ food.price }}
+                    </span>
+
+                    <a href="{% url 'food_detail' food.pk %}" class="view-food-button">
+                        View
+                    </a>
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-menu">
+            <div class="empty-menu-icon">🍽️</div>
+
+            <h3>No food in this category</h3>
+
+            <p>
+                Food items have not been added to this category yet.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock content %}

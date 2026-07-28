@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{%load static%}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-label">Fast delivery to your home</p>
+
+        <h1>
+            Delicious food,
+            <span>delivered quickly.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover popular meals from the best restaurants in your
+            city and order your favorite food in a few clicks.
+        </p>
+
+        <form class="search-box" method="get" action="{%url 'food_menu'%}">
+            <input type="search" name="q" placeholder="Search pizza, burger, pasta...">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="hero-information">
+            <span>✓ Fast delivery</span>
+            <span>✓ Fresh food</span>
+            <span>✓ Easy payment</span>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="{% static 'images/photo-1504674900247-0877df9cc836.avif' %}"
+            alt="Table with different delicious foods">
+
+        <div class="delivery-card">
+            <span class="delivery-icon">🛵</span>
+
+            <div>
+                <strong>Fast Delivery</strong>
+                <p>20–30 minutes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="section" id="categories">
+    <div class="section-heading">
+        <div>
+            <p class="section-label">Categories</p>
+            <h2>Choose your favorite food</h2>
+        </div>
+
+        <a href="{%url 'category'%}" class="view-all">View all →</a>
+    </div>
+
+    <div class="category-list">
+        {%for category in categories%}
+        <a href="{%url 'category_detail' category.slug %}" class="category-card">
+            {%if category.image%}<img src="{{category.image.url}}" alt="{{category.name}}" width="100px"
+                height="150px">{%endif%}
+            <p>{{category.name}}</p>
+        </a>
+        {%endfor%}
+    </div>
+</section>
+
+<!-- Popular Foods -->
+<section class="section food-section" id="menu">
+    <div class="section-heading">
+        <div>
+            <p class="section-label">Our menu</p>
+            <h2>Popular food near you</h2>
+        </div>
+
+        <a href="{%url 'food_menu'%}" class="view-all">See full menu →</a>
+    </div>
+
+    <div class="food-grid">
+        {% for food in latest_food%}
+        {% include 'food/components/food_card.html' with food=food%}
+        {%empty%}
+        <div class="empty-menu">
+            <div class="empty-menu-icon">🍽️</div>
+            <h3>No food found</h3>
+            <p>No food items match your search.</p>
+        </div>
+        {%endfor%}
+
+    </div>
+</section>
+
+<!-- About / Promotion -->
+<section class="promotion" id="about">
+    <div>
+        <p class="section-label">Special offer</p>
+        <h2>Get 20% off your first order</h2>
+        <p>
+            Create an account, choose your favorite meal and use the
+            discount code <strong>FOOD20</strong>.
+        </p>
+    </div>
+
+    <a href="#" class="order-button">Order now</a>
+</section>
+
+{% endblock %}
